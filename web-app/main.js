@@ -50,5 +50,5 @@ R.range(0, game_rows).forEach(function (row_index) {
 
     game_board.append(tr);
 
-    return game_board
+    return td
 });
