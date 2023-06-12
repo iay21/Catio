@@ -1,0 +1,122 @@
+:root
+{
+    --game-rows: 4 ;
+    --game-columns:3 ;
+    --header-height: 120px;
+    --sidebar-width: 18vw;
+
+    --sidebar_background: cornflowerblue;
+}
+/* lets you have easily variable dimensions
+best to put all dimensions in here and then
+stuff calculated from variables */
+
+@font-face
+{
+    font-family: "Cherry Bomb One";
+    src: url("./assets/CherryBombOne-Regular.ttf");
+    /* Licence: ./assets/OFL.txt */
+}
+
+@font-face
+{
+    font-family: "Tsukimi Round Bold";
+    src: url("./assets/TsukimiRounded-Bold.ttf");
+    /* Licence: ./assets/OFL.txt */
+}
+
+body
+{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: lightsteelblue;
+    margin: 0;
+    box-sizing: border-box;
+    /* gets rid of the space 
+    around edges of page */
+
+
+}
+
+aside
+{
+    background: var(--sidebar_background);
+    position: absolute;
+    /* position absolute 
+    allows you to change location */
+    width: var(--sidebar-width);
+    top: var(--header-height);
+    height: calc(100% - var(--header-height));
+    /* lets you set banner to whole 
+    height except header banner */
+    font-family: "Tsukimi Round Bold", sans-serif;
+    color: white
+
+}
+
+#instructions
+{
+    left: 0;
+}
+
+#score
+{
+    right: 0;
+}
+
+header
+{
+    background: lightcoral;
+    position: absolute;
+    width: 100%;
+    height: var(--header-height);
+}
+
+h1 
+{
+    font-family: 'Cherry Bomb One', sans-serif;
+    text-align: center;
+    font-size: 8vw;
+    margin-top: 0;
+    margin-bottom: 1;
+    line-height: var(--header-height);
+    color: white
+    
+}
+
+main
+{
+    background: powderblue;
+    position: absolute;
+    top: var(--header-height) ;
+    left: var(--sidebar-width) ;
+    width: calc(100% - var(--sidebar-width) - var(--sidebar-width));
+    height: calc(100% - var(--header-height));
+
+
+}
+
+.game_board_container
+{
+    aspect-ratio: calc(var(--game-columns)/var(--game-rows));
+    background: whitesmoke;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+}
+
+#game_board
+{
+    width: 100% ;
+    height: 100% ;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+}
+
+#game_board td
+{
+    background-color: lightgoldenrodyellow;
+    border: 3px solid white
+    
+}
+
