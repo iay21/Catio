@@ -102,7 +102,7 @@ R.range(0, tile_selector_rows).forEach(function (row_index) {
             // to be played
             tile_to_play = td.className;
             console.log(tile_to_play);
-            td.className = ;
+            td.className = "";
             td.classList.add (`cat${Catio.draw_tile_id()}`);
             // tile_to_play = td.className;
         };
