@@ -39,13 +39,14 @@ R.range(0, game_rows).forEach(function (row_index) {
             if (is_tile_selected()) {
                 // TO IMPLEMENT if is play valid function {}
                 // FIX THE PLAY FUNCTION AHH
-                // board_state = Catio.play_tile(
-                //     tile_to_play,row_index,column_index,board_state
-                //     )
+                board_state = Catio.play_tile(
+                    tile_to_play,row_index,column_index,board_state
+                    );
+                console.log (board_state);
                 // selected_tile_slot = Catio.draw_tile_id()
                 // td.classList.remove()
-                td.classList.add(tile_to_play);
-                console.log (td.className);
+                // td.classList.add(tile_to_play);
+                // console.log (td.className);
                 // this stops you placing more than 1 tile
                 // selected_tile_slot.classList.remove()
                 // selected_tile_slot.classList.add(tile_to_play)
@@ -90,7 +91,7 @@ R.range(0, tile_selector_rows).forEach(function (row_index) {
     R.range(0, tile_selector_columns).forEach(function (column_index) {
         const td = document.createElement("td");
         td.id = `selector,${row_index}`;
-        td.classList.add(Catio.draw_tile_id());
+        td.classList.add (`cat${Catio.draw_tile_id()}`);
         td.tabIndex = 0;
         // td.textContent = `${row_index}`;
 
@@ -101,8 +102,9 @@ R.range(0, tile_selector_rows).forEach(function (row_index) {
             // to be played
             tile_to_play = td.className;
             console.log(tile_to_play);
-            td.className = '';
-            td.classList.add (Catio.draw_tile_id());
+            td.className = ;
+            td.classList.add (`cat${Catio.draw_tile_id()}`);
+            // tile_to_play = td.className;
         };
         tr.append(td);
     });

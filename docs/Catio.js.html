@@ -27,7 +27,7 @@
 
 <nav >
     
-    <h2><a href="index.html">Home</a></h2><h3>Namespaces</h3><ul><li><a href="Connect4.html">Connect4</a></li></ul><h3><a href="global.html">Global</a></h3>
+    <h2><a href="index.html">Home</a></h2><h3>Namespaces</h3><ul><li><a href="Catio.html">Catio</a><ul class='methods'><li data-type='method'><a href="Catio.html#.create_state">create_state</a></li><li data-type='method'><a href="Catio.html#.is_play_valid">is_play_valid</a></li><li data-type='method'><a href="Catio.html#.play_tile">play_tile</a></li></ul></li></ul>
 </nav>
 
 <div id="main">
@@ -52,7 +52,7 @@
  * The game takes inspiration from my family cat (baggy) and our
  * neighbour's cat (ernie) who both fight over space on our patio in summer.
  * All artwork produced by Imogen Young.
- * @namespace Connect4
+ * @namespace Catio
  * @author Imogen Young
  * @version 06/2023
  */
@@ -69,75 +69,61 @@ const Catio = {};
 
 /**
  * A tile has both a type of cat and a background colour
- * there are 6 types of cat and 6 background colours making a total of
- * 36 unique tiles
- * The 6 cat types are as follows:
- * Anna
- * Baggy
- * Ernie
- * Flame
- * Max
- * Smudge
- * and are represented by the first letter of their name
- * The 6 background colours are represented by a number 1-6
- * E.G. the tile B3 has the type of cat "Baggy" and the background colour "3"
- * a1|a2|a3|a4|a5|a6|
- * b1|b2|b3|b4|b5|b6|
- * e1|e2|e3|e4|e5|e6|
- * f1|f2|f3|f4|f5|f6|
- * m1|m2|m3|m4|m5|m6|
- * s1|s2|s3|s4|s5|s6|
- * The player places tiles one by one onto the board
- * @typedef {string[]} Tile
  * @memberof Catio
+ * @typedef {number} Tile
  */
+
 
 /**
  * Either a tile or an empty position
- * @typedef {(Catio.Tile | 0)} Tile_or_empty
+ * @typedef {(Catio.Tile | "empty")} Tile_or_empty
+ * @memberof Catio
  */
 
-/**
- *@returns {Catio.Board} An empty 6x6 catio board.
- */
-Catio.create_empty_board = function (width = 6, height = 6) {
+// creates a 6x6 grid of 0s
+const create_empty_board = function (width = 6, height = 6) {
+  return R.repeat(R.repeat(0, height), width);
+};
+
+// creates a 3x1 grid of 0
+const create_sidebar = function (width = 1, height = 3) {
   return R.repeat(R.repeat(0, height), width);
 };
 
 
 /**
+ * @returns {Catio.State} a 6 arrays with 6 values to create the board of
+ * numbers, an array of 3 values to create the sidebar, one number which
+ * represents the tile to be placed
+ */
+Catio.create_state = function () {
+  return {
+    board : create_empty_board(),
+    sidebar : Catio.create_sidebar(),
+    picked : -1
+  }
+}
+
+/**
  * @param {Catio.Tile} tile the tile being placed on the board
- * @param {number} column the column the tile is being placed into
- * @param {number} row the row the tile is being placed into
+ * @param {number} column_index the column the tile is being placed into
+ * @param {number} row_index the row the tile is being placed into
  * @returns {Catio.Board} A new board with a tile placed in the specified
  * column and row
  */
-Catio.play_tile = function (tile_id, row, column, board) {
+Catio.play_tile = function (tile_to_play, row_index, column_index, board) {
+  // for (let i = 0; i&lt;)
   return R.update (
-    
-  )
+  column_index,
+  R.update (row_index, tile_to_play, board[column_index]), board);
+  // td.classList.add(tile_to_play);
+  // console.log (td.className);
+  // function updateList(value) {
+  //   for (let i = 0; i &lt; myList.length; i++) {
+  //     if (myList[i] === value) {
+  //       myList[i] = 7;
+  //       break;
 };
-
-
-// Connect4.ply = function (token, column_index, board) {
-//   if (Connect4.is_ended(board)) {
-//       return undefined;
-//   }
-//   if (Connect4.player_to_ply(board) !== token) {
-//       return undefined;
-//   }
-//   const row_index = R.indexOf(0, board[column_index]);
-//   if (row_index === undefined) {
-//       return undefined;
-//   }
-//   return R.update(
-//       column_index,
-//       R.update(row_index, token, board[column_index]),
-//       board
-//   );
-// };
-
-
 
 /**
  * @param {Catio.Tile} tile the tile being placed on the board
@@ -146,23 +132,53 @@ Catio.play_tile = function (tile_id, row, column, board) {
  * @returns {boolean} true if play follows the rules of the game, false if not
 */
 Catio.is_play_valid = function (tile, row, column, board) {
+  // check if tile is adjacent to placed tile (or in 0,0)
+  // first check if column index is +-1 from a non empty cell
+  // then check if row index is +-1 from a non empty cell
+  // if either of those is true then it *should* mean its valid adjacent
+
+  // check if colour is unique in col
+  // cycle through the col its being placed in
+  // check if there are duplicats of the mod of each id number
+
+  // same for rows,
+  // check the [row_index] position of each col to see if there are mod duplicates
+
+  // check if cat is unique in col
+  // create groups of 6? then check if two in that group present??
+  // idk man
+
 };
 
 /* returns a random number between 0-35*/
 /* gotta add no drawing duplicates later slay*/
-Catio.draw_tile_id = function () { 
+Catio.draw_tile_id = function () {
   let min = Math.ceil(0);
   let max = Math.floor(36);
   return Math.floor(Math.random() * (max - min) + min)
-};
+;};
 
 
 Catio.is_game_over = function (board) {
+  // for each of the 3 tiles that are available to place:
+  // for each empty square on the board
+  // is placing the squre there valid?
+  // if all 3 cant be placed anywhere in a square thats valid then game over
+};
+
+Catio.score = function(board) {
+  // takes the board, counts up how many non empty things there are
+  // the number of non empty = score
+  // score could keep updating every move or it could just show
+  // on one pop up screen at the end
+  // a pop up with a cheeky cat could be fun??
 };
 
 
-export default Object.freeze(Catio);
-</code></pre>
+
+
+
+export default Object.freeze(Catio);</code></pre>
         </article>
     </section>
 
@@ -176,7 +192,7 @@ export default Object.freeze(Catio);
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a> on Wed Jun 21 2023 15:45:15 GMT+0100 (British Summer Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a> on Thu Jun 22 2023 13:18:53 GMT+0100 (British Summer Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
 </footer>
 
 <script>prettyPrint();</script>
