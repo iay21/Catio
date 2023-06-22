@@ -3,9 +3,14 @@
     --game-rows: 4 ;
     --game-columns:3 ;
     --header-height: 120px;
-    --sidebar-width: 18vw;
+    --sidebar-width: 19vw;
+    --tile-selector-rows: 1;
+    --tile-selector-columns: 3;
 
     --sidebar_background: cornflowerblue;
+    --header_background: rgb(231, 113, 113);
+    --main_background: powderblue;
+    --aside_text_colour: rgb(36, 48, 63);
 }
 /* lets you have easily variable dimensions
 best to put all dimensions in here and then
@@ -27,7 +32,7 @@ stuff calculated from variables */
 
 body
 {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: "Tsukimi Round Bold", Verdana, Geneva, Tahoma, sans-serif;
     background-color: lightsteelblue;
     margin: 0;
     box-sizing: border-box;
@@ -49,7 +54,7 @@ aside
     /* lets you set banner to whole 
     height except header banner */
     font-family: "Tsukimi Round Bold", sans-serif;
-    color: white
+    color: var(--aside_text_colour);
 
 }
 
@@ -58,17 +63,44 @@ aside
     left: 0;
 }
 
-#score
+#playing-panel
 {
     right: 0;
 }
+
+.tile_selector_container
+{
+    aspect-ratio: calc(var(--tile-selector-columns)/var(--tile-selector-rows));
+    background: whitesmoke;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+}
+
+#tile_selector
+{
+    width: 100% ;
+    height: 100% ;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#tile_selector td
+{
+    /* background-image:url('assets/M3.svg'); */
+    background-color: lightgoldenrodyellow;
+    border: 3px solid white;
+    color: black;
+}
+
+#tile_selector
 
 header
 {
     background: lightcoral;
     position: absolute;
     width: 100%;
-    height: var(--header-height);
+    height: 100px;
 }
 
 h1 
@@ -79,13 +111,14 @@ h1
     margin-top: 0;
     margin-bottom: 1;
     line-height: var(--header-height);
-    color: white
+    color: white;
+    background: var(--header_background);
     
 }
 
 main
 {
-    background: powderblue;
+    background: var(--main_background);
     position: absolute;
     top: var(--header-height) ;
     left: var(--sidebar-width) ;
@@ -120,3 +153,149 @@ main
     
 }
 
+
+.cat0 {
+    background-image:url('assets/A1.svg');
+}
+
+.cat1 {
+    background-image:url('assets/A2.svg');
+}
+
+.cat2 {
+    background-image:url('assets/A3.svg');
+}
+
+.cat3 {
+    background-image:url('assets/A4.svg');
+}
+
+.cat4 {
+    background-image:url('assets/A5.svg');
+}
+
+.cat5 {
+    background-image:url('assets/A6.svg');
+}
+
+.cat6 {
+    background-image:url('assets/B1.svg');
+}
+
+.cat7 {
+    background-image:url('assets/B2.svg');
+}
+
+.cat8 {
+    background-image:url('assets/B3.svg');
+}
+
+.cat9 {
+    background-image:url('assets/B4.svg');
+}
+
+
+.cat10 {
+    background-image:url('assets/B5.svg');
+}
+
+.cat11 {
+    background-image:url('assets/B6.svg');
+}
+
+.cat12 {
+    background-image:url('assets/E1.svg');
+}
+
+.cat13 {
+    background-image:url('assets/E2.svg');
+}
+
+.cat14 {
+    background-image:url('assets/E3.svg');
+}
+
+.cat15 {
+    background-image:url('assets/E4.svg');
+}
+
+.cat16 {
+    background-image:url('assets/E5.svg');
+}
+
+.cat17 {
+    background-image:url('assets/E6.svg');
+}
+
+.cat18 {
+    background-image:url('assets/F1.svg');
+}
+
+.cat19 {
+    background-image:url('assets/F2.svg');
+}
+
+
+.cat20 {
+    background-image:url('assets/F3.svg');
+}
+
+.cat21 {
+    background-image:url('assets/F4.svg');
+}
+
+.cat22 {
+    background-image:url('assets/F5.svg');
+}
+
+.cat23 {
+    background-image:url('assets/F6.svg');
+}
+
+.cat24 {
+    background-image:url('assets/M1.svg');
+}
+
+.cat25 {
+    background-image:url('assets/M2.svg');
+}
+
+.cat26 {
+    background-image:url('assets/M3.svg');
+}
+
+.cat27 {
+    background-image:url('assets/M4.svg');
+}
+
+.cat28 {
+    background-image:url('assets/M5.svg');
+}
+
+.cat29 {
+    background-image:url('assets/M6.svg');
+}
+
+.cat30 {
+    background-image:url('assets/S1.svg');
+}
+
+.cat31 {
+    background-image:url('assets/S2.svg');
+}
+
+.cat32 {
+    background-image:url('assets/S3.svg');
+}
+
+.cat33 {
+    background-image:url('assets/S4.svg');
+}
+
+.cat34 {
+    background-image:url('assets/S5.svg');
+}
+
+.cat35 {
+    background-image:url('assets/S6.svg');
+}
