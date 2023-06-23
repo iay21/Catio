@@ -17,7 +17,6 @@ document.documentElement.style.setProperty("--game-columns", game_columns);
 // creates the game board as defined in index.html
 const game_board = document.getElementById("game_board");
 
-let board_state = state.board;
 
 R.range(0, game_rows).forEach(function (row_index) {
     const tr = document.createElement("tr");
@@ -28,13 +27,14 @@ R.range(0, game_rows).forEach(function (row_index) {
         td.id = `cat${state.board[column_index][row_index]}`;
         td.tabIndex = 0;
         td.classList.add (td.id);
-        td.textContent = td.id;
+        // td.textContent = td.id;
 
         td.onclick = function () {
             Catio.place_a_tile(column_index, row_index, state);
             console.log (state);
             td.id = `cat${state.board[column_index][row_index]}`;
             td.classList.add (td.id);
+            // state.sidebar = Catio.random_new_sidebar();
             return state;
         };
         tr.append(td);
@@ -65,14 +65,18 @@ document.documentElement.style.setProperty(
 R.range(0,tile_selector_sidebar_rows).forEach(function(sidebar_index) {
     const tr = document.createElement("tr");
     tr.id = `cat${state.sidebar[sidebar_index]}`;
-    tr.textContent = tr.id;
     tr.classList.add (tr.id);
     tile_selector_sidebar.append(tr);
+    tr.textContent = ".";
 
     tr.onclick = function () {
         console.log(sidebar_index);
         console.log(state.sidebar[sidebar_index]);
         Catio.pick_a_tile(sidebar_index, state);
+        state.sidebar = Catio.random_new_sidebar();
+        tr.id = `cat${state.sidebar[sidebar_index]}`;
+        tr.className="";
+        tr.classList.add (tr.id);
         console.log (state);
         return state
     };

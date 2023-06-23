@@ -783,6 +783,10 @@ Catio.draw_new_sidebar_tile = function (sidebar_index, state) {
     };
 };
 
+Catio.random_new_sidebar = function (){
+    return [random_1_36(), random_1_36(), random_1_36()];
+};
+
 // ideally this should then update the state like this
 // state = {
 //   board : [12,0,0,0,0,0]

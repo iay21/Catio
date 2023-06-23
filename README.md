@@ -6,6 +6,8 @@ Hi Freddie:
 
 There are a couple of known bugs that I wont be able to fix before the deadline:
 - you cannot place the purple tiles (unless the row and column you are placing in are already full of other tile). this is because I use the modulus (6) function to check if tiles are the same colour, but unfortunatly the %6 of an empty tile (0) is hte same as the %6 of all the purple tiles as all the pruple tiles are mutilples of 6
+- you cant place anything in the final row or collumn as the checks for adjacency will fail
+
 
 
 

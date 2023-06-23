@@ -4,7 +4,7 @@ import R from "../ramda.js";
 describe("Is valid move", function () {
     it(
         `Given an empty board with no tiles placed,
-        when the player places a tile at the origin - (0,0) indexed,
+        when the player places a tile at the origin (any of the corners),
         then the is_valid_move function should return true`, function () {
         const state = {
             board: [
