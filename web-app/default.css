@@ -7,7 +7,7 @@
     --tile-selector-rows: 3;
     --tile-selector-columns: 1;
 
-    --sidebar_background: cornflowerblue;
+    --sidebar_background: rgb(139, 172, 220);
     --header_background: rgb(231, 113, 113);
     --main_background: powderblue;
     --aside_text_colour: rgb(36, 48, 63);

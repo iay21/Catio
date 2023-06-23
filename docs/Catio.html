@@ -14,6 +14,7 @@
     <link type="text/css" rel="stylesheet" href="styles/prettify.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
     <script src="scripts/nav.js" defer></script>
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
@@ -27,7 +28,9 @@
 
 <nav >
     
-    <h2><a href="index.html">Home</a></h2><h3>Namespaces</h3><ul><li><a href="Catio.html">Catio</a><ul class='methods'><li data-type='method'><a href="Catio.html#.create_state">create_state</a></li><li data-type='method'><a href="Catio.html#.is_play_valid">is_play_valid</a></li><li data-type='method'><a href="Catio.html#.play_tile">play_tile</a></li></ul></li></ul>
+    
+    <h2><a href="index.html">Home</a></h2><h3>Namespaces</h3><ul><li><a href="Catio.html">Catio</a><ul class='methods'><li data-type='method'><a href="Catio.html#.create_state">create_state</a></li><li data-type='method'><a href="Catio.html#.draw_new_sidebar_tile">draw_new_sidebar_tile</a></li><li data-type='method'><a href="Catio.html#.is_game_over">is_game_over</a></li><li data-type='method'><a href="Catio.html#.is_valid_move">is_valid_move</a></li><li data-type='method'><a href="Catio.html#.pick_a_tile">pick_a_tile</a></li><li data-type='method'><a href="Catio.html#.place_a_tile">place_a_tile</a></li></ul></li></ul>
+    
 </nav>
 
 <div id="main">
@@ -45,7 +48,9 @@
 <header>
     
         <h2>
-        Catio
+        
+            Namespace
+        
         </h2>
         
     
@@ -57,7 +62,27 @@
         
             
 
+
+    
+
+    <h4 class="name" id="Catio">Catio</h4>
+
+    
+
+
+
+
 <dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>Catio.js is a module to model and play &quot;Catio&quot; which is a game based
+on the board game &quot;Town 66&quot; by Oink games.
+https://boardgamegeek.com/boardgame/361212/town-66
+https://oinkgames.com/en/games/analog/town-66/
+The game takes inspiration from my family cat (baggy) and our
+neighbour's cat (ernie) who both fight over space on our patio in summer.
+All artwork produced by Imogen Young.</p></li></ul></dd>
+    
 
     
     <dt class="tag-source">Source:</dt>
@@ -110,17 +135,32 @@
 
 
 
-            
-                <div class="description usertext"><p>Catio.js is a module to model and play &quot;Catio&quot; which is a game based
-on the board game &quot;Town 66&quot; by Oink games.
-https://boardgamegeek.com/boardgame/361212/town-66
-https://oinkgames.com/en/games/analog/town-66/
-The game takes inspiration from my family cat (baggy) and our
-neighbour's cat (ernie) who both fight over space on our patio in summer.
-All artwork produced by Imogen Young.</p></div>
-            
 
-            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         
         </div>
     
@@ -147,7 +187,7 @@ All artwork produced by Imogen Young.</p></div>
 
     
 
-    <h4 class="name" id=".create_state"><span class="type-signature">(static) </span>create_state<span class="signature">()</span><span class="type-signature"> &rarr; {Catio.State}</span></h4>
+    <h4 class="name" id=".create_state"><span class="type-signature type-signature-static">(static) </span>create_state<span class="signature">()</span><span class="type-signature"> &rarr; {<a href="Catio.html#.State">Catio.State</a>}</span></h4>
 
     
 
@@ -155,11 +195,12 @@ All artwork produced by Imogen Young.</p></div>
 
 
 <dl class="details">
+    
 
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line55">line 55</a>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line91">line 91</a>
     </li></ul></dd>
     
 
@@ -220,15 +261,13 @@ All artwork produced by Imogen Young.</p></div>
 
 
 
-
-
-<h5>Returns:</h5>
+<h5 class="h5-returns">Returns:</h5>
 
         
 <div class="param-desc">
     <p>a 6 arrays with 6 values to create the board of
-numbers, an array of 3 values to create the sidebar, one number which
-represents the tile to be placed</p>
+numbers, an array of 3 radom values between 1-36 to create the sidebar,
+and one number which represents the tile to be placed</p>
 </div>
 
 
@@ -239,7 +278,8 @@ represents the tile to be placed</p>
     </dt>
     <dd>
         
-<span class="param-type">Catio.State</span>
+<span class="param-type"><a href="Catio.html#.State">Catio.State</a></span>
+
 
 
     </dd>
@@ -254,7 +294,7 @@ represents the tile to be placed</p>
 
     
 
-    <h4 class="name" id=".is_play_valid"><span class="type-signature">(static) </span>is_play_valid<span class="signature">(tile, column, row)</span><span class="type-signature"> &rarr; {boolean}</span></h4>
+    <h4 class="name" id=".draw_new_sidebar_tile"><span class="type-signature type-signature-static">(static) </span>draw_new_sidebar_tile<span class="signature">(sidebar)</span><span class="type-signature"> &rarr; {<a href="Catio.html#.State">Catio.State</a>}</span></h4>
 
     
 
@@ -262,11 +302,12 @@ represents the tile to be placed</p>
 
 
 <dl class="details">
+    
 
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line90">line 90</a>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line778">line 778</a>
     </li></ul></dd>
     
 
@@ -313,9 +354,7 @@ represents the tile to be placed</p>
 
 
 
-
-
-    <h5>Parameters:</h5>
+    <h5 class="h5-parameters">Parameters:</h5>
     
 
 <table class="params">
@@ -340,13 +379,14 @@ represents the tile to be placed</p>
 
         <tr>
             
-                <td class="name"><code>tile</code></td>
+                <td class="name"><code>sidebar</code></td>
             
 
             <td class="type">
             
                 
-<span class="param-type"><a href="Catio.html#.Tile">Catio.Tile</a></span>
+<span class="param-type"><a href="Catio.html#.Sidebar">Catio.Sidebar</a></span>
+
 
 
             
@@ -356,53 +396,7 @@ represents the tile to be placed</p>
 
             
 
-            <td class="description last"><p>the tile being placed on the board</p></td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>column</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-
-            
-
-            <td class="description last"><p>the column the tile is being placed into</p></td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>row</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-
-            
-
-            <td class="description last"><p>the row the tile is being placed into</p></td>
+            <td class="description last"><p>the list of 3 values (tiles available to pick)</p></td>
         </tr>
 
     
@@ -424,11 +418,12 @@ represents the tile to be placed</p>
 
 
 
-<h5>Returns:</h5>
+<h5 class="h5-returns">Returns:</h5>
 
         
 <div class="param-desc">
-    <p>true if play follows the rules of the game, false if not</p>
+    <p>updates the sidebar such that the tile value that was
+just placed will be updated to a new random number</p>
 </div>
 
 
@@ -439,7 +434,8 @@ represents the tile to be placed</p>
     </dt>
     <dd>
         
-<span class="param-type">boolean</span>
+<span class="param-type"><a href="Catio.html#.State">Catio.State</a></span>
+
 
 
     </dd>
@@ -454,7 +450,7 @@ represents the tile to be placed</p>
 
     
 
-    <h4 class="name" id=".play_tile"><span class="type-signature">(static) </span>play_tile<span class="signature">(tile, column_index, row_index)</span><span class="type-signature"> &rarr; {<a href="Catio.html#.Board">Catio.Board</a>}</span></h4>
+    <h4 class="name" id=".is_game_over"><span class="type-signature type-signature-static">(static) </span>is_game_over<span class="signature">(state)</span><span class="type-signature"> &rarr; {boolean}</span></h4>
 
     
 
@@ -462,11 +458,12 @@ represents the tile to be placed</p>
 
 
 <dl class="details">
+    
 
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line70">line 70</a>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line827">line 827</a>
     </li></ul></dd>
     
 
@@ -513,9 +510,7 @@ represents the tile to be placed</p>
 
 
 
-
-
-    <h5>Parameters:</h5>
+    <h5 class="h5-parameters">Parameters:</h5>
     
 
 <table class="params">
@@ -540,13 +535,14 @@ represents the tile to be placed</p>
 
         <tr>
             
-                <td class="name"><code>tile</code></td>
+                <td class="name"><code>state</code></td>
             
 
             <td class="type">
             
                 
-<span class="param-type"><a href="Catio.html#.Tile">Catio.Tile</a></span>
+<span class="param-type"><a href="Catio.html#.State">Catio.State</a></span>
+
 
 
             
@@ -556,9 +552,140 @@ represents the tile to be placed</p>
 
             
 
-            <td class="description last"><p>the tile being placed on the board</p></td>
+            <td class="description last"><p>the state of the game being passed in</p></td>
         </tr>
 
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5 class="h5-returns">Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>returns true if the game is over (no valid moves left)</p>
+</div>
+
+
+
+<dl class="param-type">
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">boolean</span>
+
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id=".is_valid_move"><span class="type-signature type-signature-static">(static) </span>is_valid_move<span class="signature">(column_index, row_index)</span><span class="type-signature"> &rarr; {boolean}</span></h4>
+
+    
+
+
+
+
+<dl class="details">
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line661">line 661</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h5 class="h5-parameters">Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
     
 
         <tr>
@@ -572,6 +699,7 @@ represents the tile to be placed</p>
 <span class="param-type">number</span>
 
 
+
             
             </td>
 
@@ -579,7 +707,7 @@ represents the tile to be placed</p>
 
             
 
-            <td class="description last"><p>the column the tile is being placed into</p></td>
+            <td class="description last"><p>the number column the user places the tile in</p></td>
         </tr>
 
     
@@ -595,6 +723,7 @@ represents the tile to be placed</p>
 <span class="param-type">number</span>
 
 
+
             
             </td>
 
@@ -602,7 +731,7 @@ represents the tile to be placed</p>
 
             
 
-            <td class="description last"><p>the row the tile is being placed into</p></td>
+            <td class="description last"><p>row of the column the user places the tile in</p></td>
         </tr>
 
     
@@ -624,12 +753,17 @@ represents the tile to be placed</p>
 
 
 
-<h5>Returns:</h5>
+<h5 class="h5-returns">Returns:</h5>
 
         
 <div class="param-desc">
-    <p>A new board with a tile placed in the specified
-column and row</p>
+    <p>returns true if all the move requirements are met for a
+valid move
+checks if the space where the user is placing the tile is empty,
+if the tile is either placed at the origin (0,0) or adjacent to another
+placed tile,
+and if the move obeys the duplicate rules (no duplicate colours or type of
+cat in the row or column)</p>
 </div>
 
 
@@ -640,7 +774,373 @@ column and row</p>
     </dt>
     <dd>
         
-<span class="param-type"><a href="Catio.html#.Board">Catio.Board</a></span>
+<span class="param-type">boolean</span>
+
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id=".pick_a_tile"><span class="type-signature type-signature-static">(static) </span>pick_a_tile<span class="signature">(sidebar, sidebar_index)</span><span class="type-signature"> &rarr; {<a href="Catio.html#.State">Catio.State</a>}</span></h4>
+
+    
+
+
+
+
+<dl class="details">
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line681">line 681</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h5 class="h5-parameters">Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>sidebar</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type"><a href="Catio.html#.Sidebar">Catio.Sidebar</a></span>
+
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>the list of 3 values (tiles available to pick)</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>sidebar_index</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>row of the sidebar value being chosen (0|1|2)</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5 class="h5-returns">Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>update only the picked value to be the value selected
+from the sidebar</p>
+</div>
+
+
+
+<dl class="param-type">
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type"><a href="Catio.html#.State">Catio.State</a></span>
+
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+        
+            
+
+    
+
+    <h4 class="name" id=".place_a_tile"><span class="type-signature type-signature-static">(static) </span>place_a_tile<span class="signature">(column_index, row_index)</span><span class="type-signature"> &rarr; {<a href="Catio.html#.State">Catio.State</a>}</span></h4>
+
+    
+
+
+
+
+<dl class="details">
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line737">line 737</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h5 class="h5-parameters">Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>column_index</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>the number column the user places the tile in</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>row_index</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>row of the column the user places the tile in</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5 class="h5-returns">Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>first checks if the move to be make is valid
+if the move is valud: it updates the board so that the picked tile is placed
+in the correct column and row (changes value of that number from 0 - the
+number value of picked)
+Additionally changes picked value back to 0 to refresh
+ready for a new turn
+if the move is not valid, it returns original state</p>
+</div>
+
+
+
+<dl class="param-type">
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type"><a href="Catio.html#.State">Catio.State</a></span>
+
 
 
     </dd>
@@ -665,11 +1165,17 @@ column and row</p>
 
 
 <dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>A Board is a square grid in which different tiles can be placed
+The default is empty and the tiles can be placed to fill an empty position
+It is implemented as an array of rows of tiles or empty positions</p></li></ul></dd>
+    
 
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line18">line 18</a>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line25">line 25</a>
     </li></ul></dd>
     
 
@@ -716,11 +1222,12 @@ It is implemented as an array of rows of tiles or empty positions</p>
 
 
 
-    <h5>Type:</h5>
+    <h5 class="h5-types">Type:</h5>
     <ul>
         <li>
             
-<span class="param-type">Array.&lt;Array.&lt;<a href="Catio.html#.Tile_or_empty">Catio.Tile_or_empty</a>>></span>
+<span class="param-type">Array.&lt;Array.&lt;Tile_or_empty>></span>
+
 
 
         </li>
@@ -733,18 +1240,23 @@ It is implemented as an array of rows of tiles or empty positions</p>
 
             
                 
-<h4 class="name" id=".Tile">Tile</h4>
+<h4 class="name" id=".Picked">Picked</h4>
 
 
 
 
 
 <dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>Picked is the value of the tile identifer that has been picked
+by the user to be played</p></li></ul></dd>
+    
 
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line26">line 26</a>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line42">line 42</a>
     </li></ul></dd>
     
 
@@ -784,16 +1296,18 @@ It is implemented as an array of rows of tiles or empty positions</p>
 
 
 <div class="description usertext">
-    <p>A tile has both a type of cat and a background colour</p>
+    <p>Picked is the value of the tile identifer that has been picked
+by the user to be played</p>
 </div>
 
 
 
-    <h5>Type:</h5>
+    <h5 class="h5-types">Type:</h5>
     <ul>
         <li>
             
 <span class="param-type">number</span>
+
 
 
         </li>
@@ -806,13 +1320,20 @@ It is implemented as an array of rows of tiles or empty positions</p>
 
             
                 
-<h4 class="name" id=".Tile_or_empty">Tile_or_empty</h4>
+<h4 class="name" id=".Sidebar">Sidebar</h4>
 
 
 
 
 
 <dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>A Sidebar is a list of 3 values - given tiles that can be placed
+per turn.
+It is initially populated by 3 random numbers (between 1-36)
+It is implemented as an array of rows of tiles or empty positions</p></li></ul></dd>
+    
 
     
     <dt class="tag-source">Source:</dt>
@@ -857,19 +1378,265 @@ It is implemented as an array of rows of tiles or empty positions</p>
 
 
 <div class="description usertext">
+    <p>A Sidebar is a list of 3 values - given tiles that can be placed
+per turn.
+It is initially populated by 3 random numbers (between 1-36)
+It is implemented as an array of rows of tiles or empty positions</p>
+</div>
+
+
+
+    <h5 class="h5-types">Type:</h5>
+    <ul>
+        <li>
+            
+<span class="param-type">Array.&lt;Tile></span>
+
+
+
+        </li>
+    </ul>
+
+
+
+
+
+
+            
+                
+<h4 class="name" id=".State">State</h4>
+
+
+
+
+
+<dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>A State is contains the Board (array of arrays),
+Sidebar (array of 3 values), and the picked (number)</p></li></ul></dd>
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line18">line 18</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+<div class="description usertext">
+    <p>A State is contains the Board (array of arrays),
+Sidebar (array of 3 values), and the picked (number)</p>
+</div>
+
+
+
+    <h5 class="h5-types">Type:</h5>
+    <ul>
+        <li>
+            
+<span class="param-type">Object</span>
+
+
+
+        </li>
+    </ul>
+
+
+
+
+
+
+            
+                
+<h4 class="name" id=".Tile">Tile</h4>
+
+
+
+
+
+<dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>A tile has both a type of cat and a background colour
+Each tile is identified by a number, there are 36 tile which are
+representated by 1-36
+The number 0 represents no tile</p></li></ul></dd>
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line49">line 49</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+<div class="description usertext">
+    <p>A tile has both a type of cat and a background colour
+Each tile is identified by a number, there are 36 tile which are
+representated by 1-36
+The number 0 represents no tile</p>
+</div>
+
+
+
+    <h5 class="h5-types">Type:</h5>
+    <ul>
+        <li>
+            
+<span class="param-type">number</span>
+
+
+
+        </li>
+    </ul>
+
+
+
+
+
+
+            
+                
+<h4 class="name" id=".Tile_or_empty">Tile_or_empty</h4>
+
+
+
+
+
+<dl class="details">
+    
+    <dt class="tag-description">Description:</dt>
+    <dd class="tag-description"><ul class="dummy"><li><p>Either a tile or an empty position</p></li></ul></dd>
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="Catio.js.html">Catio.js</a>, <a href="Catio.js.html#line58">line 58</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+<div class="description usertext">
     <p>Either a tile or an empty position</p>
 </div>
 
 
 
-    <h5>Type:</h5>
+    <h5 class="h5-types">Type:</h5>
     <ul>
         <li>
             
-<span class="param-type"><a href="Catio.html#.Tile">Catio.Tile</a></span>
+<span class="param-type">Tile</span>
 |
 
 <span class="param-type">"empty"</span>
+
 
 
         </li>
@@ -898,7 +1665,7 @@ It is implemented as an array of rows of tiles or empty positions</p>
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a> on Thu Jun 22 2023 13:18:53 GMT+0100 (British Summer Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a> on Fri Jun 23 2023 15:52:14 GMT+0100 (British Summer Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
 </footer>
 
 <script>prettyPrint();</script>

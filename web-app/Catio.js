@@ -830,16 +830,4 @@ Catio.is_game_over = function (state) {
     } );
 };
 
-Catio.score = function (board) {
-  // takes the board, counts up how many non empty things there are
-  // the number of non empty = score
-  // score could keep updating every move or it could just show
-  // on one pop up screen at the end
-  // a pop up with a cheeky cat could be fun??
-};
-
-
-
-
-
 export default Object.freeze(Catio);

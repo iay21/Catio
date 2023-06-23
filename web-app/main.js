@@ -68,7 +68,7 @@ R.range(0,tile_selector_sidebar_rows).forEach(function(sidebar_index) {
     tr.classList.add (tr.id);
     tile_selector_sidebar.append(tr);
     tr.textContent = ".";
-
+    tr.tabIndex = 0;
     tr.onclick = function () {
         console.log(sidebar_index);
         console.log(state.sidebar[sidebar_index]);
