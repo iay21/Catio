@@ -31,7 +31,7 @@ const Catio = {};
  */
 
 /**
- * A Sidebar is a 3x1 grid containing the 3 given tiles that can be placed
+ * A Sidebar is a list of 3 values - given tiles that can be placed
  * per turn.
  * It is initially populated by 3 random numbers (between 1-36)
  * It is implemented as an array of rows of tiles or empty positions
@@ -78,7 +78,8 @@ const create_empty_board = function (width = 6, height = 6) {
 
 // creates a list of 3 randomly generated numbers
 const create_sidebar = function (width = 1, height = 3) {
-    return R.repeat(R.repeat((random_1_36()), height), width);
+    return [random_1_36(), random_1_36(), random_1_36()]
+    // return R.repeat(R.repeat((random_1_36()), height), width);
   // return [12,3,24];
 };
 
@@ -136,7 +137,7 @@ const placed_adjacent_to_other_tiles = function (
     state
 ) {
     return (
-        (state.board[column_index][row_index + 1]) !== 0
+        state.board[column_index][row_index + 1] !== 0
         || (state.board[column_index][row_index - 1]) !== 0
         || (state.board[column_index + 1][row_index]) !== 0
         || (state.board[column_index - 1][row_index]) !== 0
@@ -667,6 +668,10 @@ Catio.is_valid_move = function (column_index, row_index, state) {
 
 // === PLACING TILE PROCESS === //
 
+const update_picked = function (sidebar_index, state) {
+  state.picked = state.sidebar[sidebar_index];
+};
+
 /**
  * @param {Catio.Sidebar} sidebar the list of 3 values (tiles available to pick)
  * @param {number} sidebar_index row of the sidebar value being chosen (0|1|2)
@@ -677,7 +682,7 @@ Catio.pick_a_tile = function (sidebar_index, state) {
     return {
         "board": state.board,
         "sidebar": state.sidebar,
-        "picked": state.sidebar[sidebar_index]
+        "picked": update_picked(sidebar_index, state)
     };
 };
 
