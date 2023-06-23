@@ -31,7 +31,7 @@ R.range(0, game_rows).forEach(function (row_index) {
         td.textContent = td.id;
 
         td.onclick = function () {
-            Catio.place_a_tile(0, row_index, state);
+            Catio.place_a_tile(column_index, row_index, state);
             console.log (state);
             td.id = `cat${state.board[column_index][row_index]}`;
             td.classList.add (td.id);
@@ -70,10 +70,10 @@ R.range(0,tile_selector_sidebar_rows).forEach(function(sidebar_index) {
     tile_selector_sidebar.append(tr);
 
     tr.onclick = function () {
-        console.log(sidebar_index)
-        console.log(state.sidebar[sidebar_index])
-        Catio.pick_a_tile(sidebar_index, state)
-        console.log (state)
+        console.log(sidebar_index);
+        console.log(state.sidebar[sidebar_index]);
+        Catio.pick_a_tile(sidebar_index, state);
+        console.log (state);
         return state
     };
 
