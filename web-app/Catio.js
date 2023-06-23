@@ -803,11 +803,31 @@ Catio.random_new_sidebar = function (){
 
 // === END CONDITIONS === //
 
-Catio.is_game_over = function (board) {
-  // for each of the 3 tiles that are available to place:
-  // for each empty square on the board
-  // is placing the squre there valid?
-  // if all 3 cant be placed anywhere in a square thats valid then game over
+const set_selected_tile_to_n = function (n, state) {
+    return {
+        "board": state.Board,
+        "sidebar": state.sidebar,
+        "picked": state.sidebar[n]
+    };
+}
+
+const no_moves_tile_n = function (n, state) {
+    const zero_state = set_selected_tile_to_n(n, state)
+    return !R.range(0,6).some(function(i) {
+        return R.range(0,6).some(function(j) {
+            return Catio.is_valid_move(i, j, zero_state);
+        });
+    });
+};
+
+/**
+* @param {Catio.State} state the state of the game being passed in
+* @returns {boolean} returns true if the game is over (no valid moves left)
+*/
+Catio.is_game_over = function (state) {
+    return R.range(0,3).every(function(n) {
+        return no_moves_tile_n(n, state)
+    } );
 };
 
 Catio.score = function (board) {

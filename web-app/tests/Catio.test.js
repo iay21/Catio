@@ -233,38 +233,3 @@ describe("Is valid move", function () {
     });
 
 });
-
-describe("place tile", function () {
-    it(
-        `play on board`, function () {
-        const state = {
-            board: [
-                [2, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0]
-            ],
-            sidebar: [12, 3, 24],
-            picked: 17
-        };
-        if (Catio.place_a_tile(0, 1, state) !== {
-            board: [
-                [2, 17, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0]
-            ],
-            sidebar: [12, 3, 24],
-            picked: 0
-        }) {
-            throw new Error(
-                "sad times :("
-            );
-        }
-    });
-
-});

@@ -2,7 +2,7 @@ import R from "./ramda.js";
 import Catio from "./Catio.js";
 
 // create the initial state
-const state = Catio.create_state();
+let state = Catio.create_state();
 
 // defines the number of rows and columns in the board
 const game_rows = 6;
@@ -30,11 +30,11 @@ R.range(0, game_rows).forEach(function (row_index) {
         // td.textContent = td.id;
 
         td.onclick = function () {
-            Catio.place_a_tile(column_index, row_index, state);
+            state = Catio.place_a_tile(column_index, row_index, state);
+            // Catio.is_game_over(state);
             console.log (state);
             td.id = `cat${state.board[column_index][row_index]}`;
             td.classList.add (td.id);
-            // state.sidebar = Catio.random_new_sidebar();
             return state;
         };
         tr.append(td);
