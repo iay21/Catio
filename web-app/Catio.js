@@ -108,111 +108,6 @@ Catio.create_state = function () {
 // }
 //  (i think, please let it be this ((i will cry if not))
 
-// === PLACING TILE PROCESS === //
-
-/**
- * @param {Catio.Sidebar} sidebar the list of 3 values (tiles available to pick)
- * @param {number} sidebar_index row of the sidebar value being chosen (0|1|2)
- * @returns {Catio.State} update only the picked value to be the value selected
- * from the sidebar
-*/
-Catio.pick_a_tile = function (sidebar_index, state) {
-    return {
-        "board": state.board,
-        "sidebar": state.sidebar,
-        "picked": state.sidebar[sidebar_index]
-    };
-};
-
-//this does this - updates the picked value (hopefully)
-// state = {
-//   board : [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//   sidebar : [12, 3, 24]
-//   picked : 12
-// }
-
-
-// updates the correct place on grid (determined by column and row index)
-// with the value of picked (places that value tile down)
-const update_board = function (column_index, row_index, state) {
-    return R.update(
-        column_index,
-        R.update(row_index, state.picked, state.board[column_index]),
-        state.board
-    );
-};
-
-/**
- * @param {number} column_index the number column the user places the tile in
- * @param {number} row_index row of the column the user places the tile in
- * @returns {Catio.State} update the board so that the picked tile is placed
- * in the correct column and row (changes value of that number from 0 - the
- * number value of picked)
- * Additionally changes picked value back to 0 to refresh
- * ready for a new turn
-*/
-Catio.place_a_tile = function (column_index, row_index, state) {
-    return {
-        "board": update_board(column_index, row_index, state.board),
-        "sidebar": state.sidebar,
-        "picked": 0
-    };
-};
-
-// hopefully this all works and then adds that value to the board
-// eg
-// state = {
-//   board : [12,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//   sidebar : [12, 3, 24]
-//   picked : 0
-// }
-
-
-// updates the selected row of the sidebar to a new randomly generated
-// number (representing a new tile to place)
-// Potential update -> make it so no duplicate tiles
-const update_sidebar = function (sidebar_index, state) {
-    return R.update(
-        sidebar_index,
-        random_1_36(),
-        state.sidebar_index
-    );
-};
-
-/**
- * @param {Catio.Sidebar} sidebar the list of 3 values (tiles available to pick)
- * @returns {Catio.State} updates the sidebar such that the tile value that was
- * just placed will be updated to a new random number
-*/
-Catio.draw_new_sidebar_tile = function (sidebar_index, state) {
-    return {
-        "board": state.Board,
-        "sidebar": update_sidebar(sidebar_index, state),
-        "picked": state.picked
-    };
-};
-
-// ideally this should then update the state like this
-// state = {
-//   board : [12,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//               [0,0,0,0,0,0]
-//   sidebar : [19, 3, 24]
-//   picked : 0
-// }
 
 // === CHECKING MOVE VALIDITIY === //
 
@@ -769,6 +664,119 @@ Catio.is_valid_move = function (column_index, row_index, state) {
         && no_duplicates(column_index, row_index, state)
     );
 };
+
+// === PLACING TILE PROCESS === //
+
+/**
+ * @param {Catio.Sidebar} sidebar the list of 3 values (tiles available to pick)
+ * @param {number} sidebar_index row of the sidebar value being chosen (0|1|2)
+ * @returns {Catio.State} update only the picked value to be the value selected
+ * from the sidebar
+*/
+Catio.pick_a_tile = function (sidebar_index, state) {
+    return {
+        "board": state.board,
+        "sidebar": state.sidebar,
+        "picked": state.sidebar[sidebar_index]
+    };
+};
+
+//this does this - updates the picked value (hopefully)
+// state = {
+//   board : [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//   sidebar : [12, 3, 24]
+//   picked : 12
+// }
+
+
+// updates the correct place on grid (determined by column and row index)
+// with the value of picked (places that value tile down)
+const update_board = function (column_index, row_index, state) {
+    return R.update(
+        column_index,
+        R.update(row_index, state.picked, state.board[column_index]),
+        state.board
+    );
+};
+
+/**
+* @param {number} column_index the number column the user places the tile in
+* @param {number} row_index row of the column the user places the tile in
+* @returns {Catio.State} first checks if the move to be make is valid
+* if the move is valud: it updates the board so that the picked tile is placed
+* in the correct column and row (changes value of that number from 0 - the
+* number value of picked)
+* Additionally changes picked value back to 0 to refresh
+* ready for a new turn
+* if the move is not valid, it returns original state
+*/
+Catio.place_a_tile = function (column_index, row_index, state) {
+    if (Catio.is_valid_move(column_index, row_index, state)) {
+        return {
+            "board": update_board(column_index, row_index, state.board),
+            "sidebar": state.sidebar,
+            "picked": 0
+        };
+    }
+    return state;
+};
+
+// hopefully this all works and then adds that value to the board
+// eg
+// state = {
+//   board : [12,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//   sidebar : [12, 3, 24]
+//   picked : 0
+// }
+
+
+// updates the selected row of the sidebar to a new randomly generated
+// number (representing a new tile to place)
+// Potential update -> make it so no duplicate tiles
+const update_sidebar = function (sidebar_index, state) {
+    return R.update(
+        sidebar_index,
+        random_1_36(),
+        state.sidebar_index
+    );
+};
+
+/**
+* @param {Catio.Sidebar} sidebar the list of 3 values (tiles available to pick)
+* @returns {Catio.State} updates the sidebar such that the tile value that was
+* just placed will be updated to a new random number
+*/
+Catio.draw_new_sidebar_tile = function (sidebar_index, state) {
+    return {
+        "board": state.Board,
+        "sidebar": update_sidebar(sidebar_index, state),
+        "picked": state.picked
+    };
+};
+
+// ideally this should then update the state like this
+// state = {
+//   board : [12,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//               [0,0,0,0,0,0]
+//   sidebar : [19, 3, 24]
+//   picked : 0
+// }
+
+
 
 // === END CONDITIONS === //
 
