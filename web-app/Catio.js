@@ -136,10 +136,10 @@ const placed_adjacent_to_other_tiles = function (
     state
 ) {
     return (
-        state.board[column_index][row_index + 1] !== 0
-        || state.board[column_index][row_index - 1] !== 0
-        || state.board[column_index + 1][row_index] !== 0
-        || state.board[column_index - 1][row_index] !== 0
+        (state.board[column_index][row_index + 1]) !== 0
+        || (state.board[column_index][row_index - 1]) !== 0
+        || (state.board[column_index + 1][row_index]) !== 0
+        || (state.board[column_index - 1][row_index]) !== 0
     );
 };
 
@@ -149,8 +149,8 @@ const placed_adjacent_to_other_tiles = function (
 // or adjacent to a non empty position
 const placed_geometrically_correct = function (column_index, row_index, state) {
     return (
-        placed_adjacent_to_other_tiles(column_index, row_index, state)
-        || placed_at_origin(column_index, row_index)
+        placed_at_origin(column_index, row_index)
+        || placed_adjacent_to_other_tiles(column_index, row_index, state)
     );
 };
 
