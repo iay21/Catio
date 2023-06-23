@@ -33,7 +33,7 @@ stuff calculated from variables */
 body
 {
     font-family: "Tsukimi Round Bold", Verdana, Geneva, Tahoma, sans-serif;
-    background-color: lightsteelblue;
+    background-color: var(--main_background);
     margin: 0;
     box-sizing: border-box;
     /* gets rid of the space 

@@ -16,7 +16,7 @@ describe("Is valid move", function () {
                 [0, 0, 0, 0, 0, 0]
             ],
             sidebar: [12, 3, 24],
-            picked: 17
+            picked: 23
         };
         if (Catio.is_valid_move(0, 0, state) === false) {
             throw new Error(
@@ -228,6 +228,41 @@ describe("Is valid move", function () {
         if (Catio.is_valid_move(3, 3, state) === false) {
             throw new Error(
                 "the function incorrectly said that this move is not valid"
+            );
+        }
+    });
+
+});
+
+describe("place tile", function () {
+    it(
+        `play on board`, function () {
+        const state = {
+            board: [
+                [2, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0]
+            ],
+            sidebar: [12, 3, 24],
+            picked: 17
+        };
+        if (Catio.place_a_tile(0, 1, state) !== {
+            board: [
+                [2, 17, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0]
+            ],
+            sidebar: [12, 3, 24],
+            picked: 0
+        }) {
+            throw new Error(
+                "sad times :("
             );
         }
     });

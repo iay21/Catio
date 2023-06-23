@@ -31,7 +31,11 @@ R.range(0, game_rows).forEach(function (row_index) {
         td.textContent = td.id;
 
         td.onclick = function () {
-            return
+            Catio.place_a_tile(0, row_index, state);
+            console.log (state);
+            td.id = `cat${state.board[column_index][row_index]}`;
+            td.classList.add (td.id);
+            return state;
         };
         tr.append(td);
     });
@@ -70,6 +74,7 @@ R.range(0,tile_selector_sidebar_rows).forEach(function(sidebar_index) {
         console.log(state.sidebar[sidebar_index])
         Catio.pick_a_tile(sidebar_index, state)
         console.log (state)
+        return state
     };
 
     R.range(0,tile_selector_sidebar_columns).forEach(function() {
@@ -77,33 +82,5 @@ R.range(0,tile_selector_sidebar_rows).forEach(function(sidebar_index) {
     )
 }
 )
-
-
-// R.range(0, tile_selector_rows).forEach(function (row_index) {
-//     const tr = document.createElement("tr");
-//     tile_selector.append(tr);
-
-//     R.range(0, tile_selector_columns).forEach(function (sidebar_index) {
-//         const td = document.createElement("td");
-//         td.id = `cat${state.sidebar[sidebar_index]}`;
-//         td.classList.add ();
-//         td.tabIndex = 0;
-//         td.textContent = td.id;
-
-//         td.onclick = function () {
-//             // this sets the grid reference of which of the 3 tiles is selected
-//             selected_tile_slot = td.id;
-//             // this gives the game the id of the specific tile that is going
-//             // to be played
-//             tile_to_play = td.className;
-//             console.log(tile_to_play);
-//             td.className = "";
-//             td.classList.add (`cat${Catio.draw_tile_id()}`);
-//             // tile_to_play = td.className;
-//         };
-//         tr.append(td);
-//     });
-// });
-
 
 

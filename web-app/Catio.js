@@ -702,12 +702,26 @@ Catio.pick_a_tile = function (sidebar_index, state) {
 // updates the correct place on grid (determined by column and row index)
 // with the value of picked (places that value tile down)
 const update_board = function (column_index, row_index, state) {
-    return R.update(
+    console.log(R.update(
+        column_index,
+        R.update(row_index, state.picked, state.board[column_index]),
+        state.board
+    ))
+    return state.board = R.update(
         column_index,
         R.update(row_index, state.picked, state.board[column_index]),
         state.board
     );
 };
+
+// freddie if you read this it is 11:33am friday,
+// I have not slept since wedesday night,
+// at one point I could place peices now it is not working
+// i have no idea why it isnt upating the function :')
+// I am loosin gmy mind - no clue whats going on :(
+// it is managing to go through to the board section of place_tile
+// and the update board function is working to create the new array of arrays
+// so something must be fucking up in the re-writing to state.board
 
 /**
 * @param {number} column_index the number column the user places the tile in
@@ -723,7 +737,7 @@ const update_board = function (column_index, row_index, state) {
 Catio.place_a_tile = function (column_index, row_index, state) {
     if (Catio.is_valid_move(column_index, row_index, state)) {
         return {
-            "board": update_board(column_index, row_index, state.board),
+            "board": update_board(column_index, row_index, state),
             "sidebar": state.sidebar,
             "picked": 0
         };
